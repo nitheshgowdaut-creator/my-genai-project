@@ -7,9 +7,20 @@ from openai import OpenAI
 
 load_dotenv()
 
+
 api_key = os.getenv("OPENAI_API_KEY")
+
+if not api_key:
+    try:
+        import streamlit as st
+        api_key = st.secrets.get("OPENAI_API_KEY")
+    except Exception:
+        api_key = None
+
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
-client = OpenAI(api_key=api_key) if api_key else None
+
+if not MODEL:
+    MODEL = "gpt-4.1-mini"
 
 SYSTEM_PROMPT = """
 You are KrishiMitra AI, a farming assistant for India.

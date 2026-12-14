@@ -21,7 +21,8 @@ MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
 
 if not MODEL:
     MODEL = "gpt-4.1-mini"
-    client = OpenAI(api_key=api_key) if api_key else None
+
+client = OpenAI(api_key=api_key) if api_key else None
 
 SYSTEM_PROMPT = """
 You are KrishiMitra AI, a farming assistant for India.
